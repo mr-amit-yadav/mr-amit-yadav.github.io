@@ -44,7 +44,7 @@
       document.documentElement.setAttribute('data-theme', 'light');
     }
   </script>
-  <link rel="stylesheet" href="./css/style.css?v=2.2">
+  <link rel="stylesheet" href="./css/style.css?v=2.4">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFX7ZGXBPT"></script>
   <script>
@@ -1880,7 +1880,182 @@
 
   <!-- Global Toast Notification -->
 
-  <script src="./js/main.js?v=2.2"></script>
+  <!-- MAGIC BOX: SOOTHING MUSIC & COMFORT COMPANION -->
+  <aside class="magic-box" id="magicBox" aria-label="Magic Box soothing music player">
+    <div class="mb-card" id="mbCard" role="region" aria-labelledby="mbTitle" hidden>
+      <div class="mb-card-glow" aria-hidden="true"></div>
+
+      <div class="mb-header" id="mbDragHandle" title="Drag to move Magic Box">
+        <div class="mb-header-text">
+          <span class="mb-eyebrow">
+            <span class="mb-grip" aria-hidden="true">⋮⋮</span>
+            MAGIC BOX · A QUIET SPACE
+          </span>
+          <h3 id="mbTitle" class="mb-title">Rest your mind awhile</h3>
+        </div>
+        <div class="mb-header-actions">
+          <button type="button" class="mb-reset-pos" id="mbResetPos" aria-label="Reset Magic Box position" title="Reset position" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+          <button type="button" class="mb-close" id="mbClose" aria-label="Collapse Magic Box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="mb-affirmation" id="mbAffirmation" aria-live="polite">
+        "Take a slow breath. Nothing here is in a hurry."
+      </p>
+
+      <!-- Mood Selector -->
+      <div class="mb-moods" role="radiogroup" aria-label="Choose a soothing soundscape">
+        <button type="button" class="mb-mood active" data-mood="quiet-pages" role="radio" aria-checked="true">
+          <span class="mb-mood-icon" aria-hidden="true">☕</span>
+          <span class="mb-mood-meta">
+            <strong>Coffee &amp; Pages</strong>
+            <span>Warm felt-piano melody</span>
+          </span>
+        </button>
+        <button type="button" class="mb-mood" data-mood="chess-midnight" role="radio" aria-checked="false">
+          <span class="mb-mood-icon" aria-hidden="true">♟️</span>
+          <span class="mb-mood-meta">
+            <strong>64 Squares</strong>
+            <span>Calm focus arpeggio</span>
+          </span>
+        </button>
+        <button type="button" class="mb-mood" data-mood="prana-bansuri" role="radio" aria-checked="false">
+          <span class="mb-mood-icon" aria-hidden="true">🪷</span>
+          <span class="mb-mood-meta">
+            <strong>Prana &amp; Bansuri</strong>
+            <span>Soft flute &amp; bowl drone</span>
+          </span>
+        </button>
+        <button type="button" class="mb-mood" data-mood="quiet-waters" role="radio" aria-checked="false">
+          <span class="mb-mood-icon" aria-hidden="true">🌊</span>
+          <span class="mb-mood-meta">
+            <strong>Quiet Waters</strong>
+            <span>Soft rain &amp; water chimes</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Transport & Volume -->
+      <div class="mb-controls">
+        <div class="mb-transport">
+          <button type="button" class="mb-ctrl-btn" id="mbPrev" aria-label="Previous soundscape" title="Previous mood">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="mb-play-btn" id="mbPlayBtn" aria-label="Play soothing sound" aria-pressed="false">
+            <svg class="mb-icon-play" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+              fill="currentColor">
+              <polygon points="7 4 20 12 7 20 7 4"></polygon>
+            </svg>
+            <svg class="mb-icon-pause" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+              fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button type="button" class="mb-ctrl-btn" id="mbNext" aria-label="Next soundscape" title="Next mood">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mb-volume-wrap">
+          <button type="button" class="mb-mute-btn" id="mbMuteBtn" aria-label="Mute or unmute sound" aria-pressed="false" title="Mute / Unmute">
+            <svg class="mb-vol-on" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="mb-vol-off" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input type="range" class="mb-volume" id="mbVolume" min="0" max="100" value="55" aria-label="Sound volume">
+        </div>
+      </div>
+
+      <!-- Optional 1-Minute Breath Halo -->
+      <div class="mb-breath-panel" id="mbBreathPanel">
+        <button type="button" class="mb-breath-toggle" id="mbBreathToggle" aria-expanded="false" aria-controls="mbBreathBody">
+          <span class="mb-breath-dot" aria-hidden="true"></span>
+          <span>1-Minute Breath Halo</span>
+          <span class="mb-breath-action" id="mbBreathAction">Start</span>
+        </button>
+
+        <div class="mb-breath-body" id="mbBreathBody" hidden>
+          <div class="mb-breath-stage">
+            <div class="mb-breath-halo" id="mbBreathHalo">
+              <div class="mb-breath-core">
+                <span class="mb-breath-phase" id="mbBreathPhase">Ready</span>
+                <span class="mb-breath-timer" id="mbBreathCount">4 · 2 · 6</span>
+              </div>
+            </div>
+          </div>
+          <p class="mb-breath-hint" id="mbBreathHint">Inhale 4s · Hold 2s · Exhale 6s</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Pill Trigger -->
+    <div class="mb-pill-wrap">
+      <div class="mb-tooltip" role="tooltip">A quiet space — play soothing sound</div>
+      <div class="mb-pill" id="mbPill">
+        <button type="button" class="mb-pill-main" id="mbToggle" aria-expanded="false" aria-controls="mbCard"
+          aria-label="Open Magic Box soothing sound player">
+          <span class="mb-emblem" aria-hidden="true">
+            <svg class="mb-sparkle-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.7L18.5 9.5l-4.6 1.8L12 16l-1.9-4.7L5.5 9.5l4.6-1.8L12 3z"></path>
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+            </svg>
+            <span class="mb-eq" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </span>
+          <span class="mb-pill-text">
+            <span class="mb-pill-label" id="mbPillLabel">Magic Box</span>
+          </span>
+        </button>
+        <button type="button" class="mb-pill-quick" id="mbQuickPlay" aria-label="Pause soothing sound"
+          title="Play / Pause" hidden>
+          <svg class="mb-q-play" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+            fill="currentColor">
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
+          </svg>
+          <svg class="mb-q-pause" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+            fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./js/main.js?v=2.3"></script>
+  <script src="./js/magic-box.js?v=1.2"></script>
 </body>
 
 </html>

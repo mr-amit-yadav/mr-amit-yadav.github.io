@@ -24,10 +24,19 @@
       if(rx===-100){ rx=mx; ry=my; }
       if(!rafId) rafId=requestAnimationFrame(animCursor);
     },{passive:true});
-    document.querySelectorAll('a,button').forEach(el=>{
-      el.addEventListener('mouseenter',()=>{ cr.style.width='48px'; cr.style.height='48px'; cr.style.opacity='.8'; },{passive:true});
-      el.addEventListener('mouseleave',()=>{ cr.style.width='32px'; cr.style.height='32px'; cr.style.opacity='.5'; },{passive:true});
-    });
+    const hoverSelector = 'a,button,input[type="range"]';
+    document.addEventListener('mouseover',e=>{
+      if(e.target.closest(hoverSelector)){
+        cr.style.width='48px'; cr.style.height='48px'; cr.style.opacity='.8';
+      }
+    },{passive:true});
+    document.addEventListener('mouseout',e=>{
+      const fromEl = e.target.closest(hoverSelector);
+      const toEl = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(hoverSelector) : null;
+      if(fromEl && fromEl !== toEl){
+        cr.style.width='32px'; cr.style.height='32px'; cr.style.opacity='.5';
+      }
+    },{passive:true});
   }
 
   /* ── Loader ── */
@@ -444,10 +453,15 @@
     }
     if (e.key !== 'Escape') return;
     closeMobNav();
-    if (yogaModal && yogaModal.classList.contains('active')) closeModal();
-    if (chessModal && chessModal.classList.contains('active')) closeChess();
-    if (sketchModal && sketchModal.classList.contains('active')) closeSketch();
-    if (travelModal && travelModal.classList.contains('active')) closeTravel();
+    if (yogaModal && yogaModal.classList.contains('active')) { closeModal(); return; }
+    if (chessModal && chessModal.classList.contains('active')) { closeChess(); return; }
+    if (sketchModal && sketchModal.classList.contains('active')) { closeSketch(); return; }
+    if (travelModal && travelModal.classList.contains('active')) { closeTravel(); return; }
+    const magicBox = document.getElementById('magicBox');
+    if (magicBox && magicBox.classList.contains('is-open')) {
+      const mbClose = document.getElementById('mbClose');
+      if (mbClose) mbClose.click();
+    }
   });
 
 })();
