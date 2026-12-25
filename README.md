@@ -8,7 +8,7 @@
   </p>
 
   <p align="center">
-    <a href="https://mr-amit-yadav.com"><img src="https://img.shields.io/badge/Live_Site-mr--amit--yadav.com-e87532?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website"></a>
+    <a href="https://amitvibes1.com"><img src="https://img.shields.io/badge/Live_Site-amitvibes1.com-e87532?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Website"></a>
     <a href="https://github.com/mr-amit-yadav"><img src="https://img.shields.io/badge/GitHub-mr--amit--yadav-181411?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
     <a href="https://www.linkedin.com/in/amit-yadav-3408a2308/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
     <a href="mailto:amit.y21c@gmail.com"><img src="https://img.shields.io/badge/Email-amit.y21c%40gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
@@ -67,7 +67,7 @@ An interactive Bento-grid journal celebrating the multidisciplinary dimensions b
 | **Markup & Semantics** | Semantic HTML5, SVG Icons, Schema Metadata |
 | **Styling & Physics** | Pure CSS3 (Custom Properties, Bento Grid, 3D Perspective, Cubic-Bezier Transitions) |
 | **Logic & Interactions** | Vanilla JavaScript ES6+ (IntersectionObserver, Clipboard API, Custom Cursor Physics) |
-| **Deployment & DNS** | GitHub Pages, Custom Domain (`mr-amit-yadav.com`), SSL/TLS Enforced |
+| **Deployment & DNS** | GitHub Pages, Custom Domain (`amitvibes1.com`), SSL/TLS Enforced |
 
 ---
 
@@ -75,7 +75,7 @@ An interactive Bento-grid journal celebrating the multidisciplinary dimensions b
 
 ```
 ├── .nojekyll                 # Ensures GitHub Pages bypasses Jekyll processing
-├── CNAME                     # Custom domain pointer (mr-amit-yadav.com)
+├── CNAME                     # Custom domain pointer (amitvibes1.com)
 ├── LICENSE                   # Open-source MIT license
 ├── README.md                 # Project documentation
 ├── index.html                # Single-page application entry point & modals
@@ -119,7 +119,7 @@ To run this site on your local machine:
 
 ## 📬 Connect With Me
 
-- **Portfolio**: [mr-amit-yadav.com](https://mr-amit-yadav.com)
+- **Portfolio**: [amitvibes1.com](https://amitvibes1.com)
 - **LinkedIn**: [linkedin.com/in/amit-yadav-3408a2308](https://www.linkedin.com/in/amit-yadav-3408a2308/)
 - **GitHub**: [@mr-amit-yadav](https://github.com/mr-amit-yadav)
 - **Email**: [amit.y21c@gmail.com](mailto:amit.y21c@gmail.com)
